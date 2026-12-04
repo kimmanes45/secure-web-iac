@@ -1,4 +1,4 @@
-\# Secure Web application with Terraform and Docker
+# Secure Web application with Terraform and Docker
 
 
 
@@ -6,7 +6,7 @@ In this project, we demonstrate IaC by using Terraform to deploy and manage a sm
 
 
 
-\## Application Build
+## Application Build
 
 
 
@@ -24,7 +24,7 @@ The application has:
 
 
 
-\## Request Flow
+## Request Flow
 
 Client -> Nginx -> Flask
 
@@ -38,7 +38,7 @@ The Flask container cannot be accessed directly from the host. Instead, Ngina co
 
 
 
-\## Terraform Resources
+## Terraform Resources
 
 
 
@@ -55,7 +55,7 @@ Terraform manages:
 
 
 
-\## Deployment
+## Deployment
 
 
 
@@ -96,7 +96,7 @@ terraform apply
 
 
 
-\## Verification
+## Verification
 
 
 
@@ -140,7 +140,7 @@ The result should be: No changes. Your infrastructure matches the configuration.
 
 
 
-\## Cleanup
+## Cleanup
 
 
 
