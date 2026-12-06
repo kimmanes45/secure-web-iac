@@ -7,9 +7,7 @@ terraform {
   }
 }
 
-provider "docker" {
-  host = "npipe:////.//pipe//docker_engine"
-}
+provider "docker" {}
 
 resource "docker_network" "app_network" {
   name = "secure-web-network"

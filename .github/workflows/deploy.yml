@@ -1,0 +1,45 @@
+name: Terraform Docker CI-CD
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Build, Deploy, and Verify
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v4	
+      
+      - name: Terraform Init
+        run: terraform init
+
+      - name: Terraform Validate
+        run: terraform validate
+ 
+      - name: Terraform Plan
+        run: terraform plan -out=tfplan
+
+      - name: Terraform Apply
+        run: terraform apply -auto-approve tfplan
+
+      - name: Show deployed containers
+        run: docker ps -a
+
+      - name: Verify health endpoint
+        run: |
+          sleep 5
+          curl --fail --retry 5 --retry-delay 2 http://127.0.0.1:8080/health
+
+      - name: Show Terraform resources
+        run: terraform state list
