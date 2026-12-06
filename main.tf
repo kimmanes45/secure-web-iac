@@ -46,7 +46,6 @@ resource "docker_container" "nginx" {
   ports {
     internal = 80
     external = 8080
-    ip       = "127.0.0.1"
   }
 
   volumes {

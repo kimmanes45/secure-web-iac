@@ -34,7 +34,11 @@ jobs:
         run: terraform apply -auto-approve tfplan
 
       - name: Show deployed containers
-        run: docker ps -a
+        run: |
+          docker ps -a
+          docker port nginx
+          docker logs nginx
+          docker logs flask-app
 
       - name: Verify health endpoint
         run: |
