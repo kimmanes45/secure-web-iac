@@ -1,9 +1,8 @@
 # Secure Web application with Terraform and Docker
 
+(Updated for the CI/CD Pipeline Integration Project)
 
-
-In this project, we demonstrate IaC by using Terraform to deploy and manage a small two-container web application.
-
+In this project, we demonstrate IaC and CI/CD by using Terraform, Docker, and GitHub Actions to deploy and verify a two container web application
 
 
 ## Application Build
@@ -18,10 +17,9 @@ The application has:
 
 &#x20;- Custom Docker bridge network
 
-&#x20;- Bind-mounted Nginx configuration
-
 &#x20;- Terraform-managed Docker infrastructure
 
+&#x20;- GitHub Actions CI/CD workflow
 
 
 ## Request Flow
@@ -34,26 +32,19 @@ The host can access Nginx at: http://127.0.0.1:8080
 
 
 
-The Flask container cannot be accessed directly from the host. Instead, Ngina communicates with Flask using flask-app:5000 
+Nginx communicates with Flask container through the Docker network.
 
+## CI/CD Pipeline
+The GitHub Actions workflow automatically runs when changes are pushed to the 'main' branch
 
-
-## Terraform Resources
-
-
-
-Terraform manages:
- - Flask Docker image
-
-&#x20;- Nginx Docker image
-
-&#x20;- Flask container
-
-&#x20;- Nginx container
-
-&#x20;- Custom Docker network
-
-
+Workflow:
+1. Checks repository
+2. Sets up Terraform
+3. Runs 'terraform init' and 'terraform validate'
+4. Creates a Terraform plan
+5. Runs 'terraform apply'
+6. Checks the deployed Docker containers
+7. Tests the '/health' endpoint
 
 ## Deployment
 
@@ -64,13 +55,6 @@ Initialize Terraform:
 
 
 terraform init
-
-
-
-Format configuration:
-
-
-terraform fmt
 
 
 
@@ -126,17 +110,6 @@ curl.exe http://127.0.0.1:8080/health
 
 Expected response: {"status": "healthy"}
 
-
-
-After its deployed, run another plan:
-
-
-
-terraform plan
-
-
-
-The result should be: No changes. Your infrastructure matches the configuration.
 
 
 
