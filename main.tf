@@ -39,6 +39,10 @@ resource "docker_container" "nginx" {
   name  = "nginx"
   image = docker_image.nginx_image.image_id
 
+  depends_on = [
+    docker_container.flask
+  ]
+
   networks_advanced {
     name = docker_network.app_network.name
   }
